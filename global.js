@@ -4,6 +4,15 @@
 
 const siteHeader = document.querySelector("header");
 const menuToggle = siteHeader && siteHeader.querySelector(".menu-toggle");
+const dropdownToggle = siteHeader && siteHeader.querySelector(".dropdown-toggle");
+const dropdown = dropdownToggle && dropdownToggle.closest(".nav-dropdown");
+
+const setDropdownOpen = (isOpen) => {
+    if (!dropdown || !dropdownToggle) return;
+
+    dropdown.classList.toggle("dropdown-open", isOpen);
+    dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+};
 
 if (siteHeader && menuToggle) {
     const setMenuOpen = (isOpen) => {
@@ -19,11 +28,36 @@ if (siteHeader && menuToggle) {
         setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
     });
 
+    if (dropdownToggle && dropdown) {
+        dropdownToggle.addEventListener("click", () => {
+            setDropdownOpen(dropdownToggle.getAttribute("aria-expanded") !== "true");
+        });
+
+        document.addEventListener("click", event => {
+            if (!dropdown.contains(event.target)) {
+                setDropdownOpen(false);
+            }
+        });
+    }
+
     siteHeader.querySelectorAll("nav a").forEach(link => {
-        link.addEventListener("click", () => setMenuOpen(false));
+        link.addEventListener("click", () => {
+            setDropdownOpen(false);
+            setMenuOpen(false);
+        });
     });
 
     document.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape" &&
+            dropdownToggle &&
+            dropdownToggle.getAttribute("aria-expanded") === "true"
+        ) {
+            setDropdownOpen(false);
+            dropdownToggle.focus();
+            return;
+        }
+
         if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
             setMenuOpen(false);
             menuToggle.focus();
@@ -31,8 +65,9 @@ if (siteHeader && menuToggle) {
     });
 
     window.addEventListener("resize", () => {
-        if (window.innerWidth > 850) {
+        if (window.innerWidth > 1200) {
             setMenuOpen(false);
+            setDropdownOpen(false);
         }
     });
 }

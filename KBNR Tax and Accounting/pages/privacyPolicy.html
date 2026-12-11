@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KBNR Tax & Accounting</title>
 
-    <link rel="stylesheet" href="/global.css">
+    <link rel="stylesheet" href="../../global.css">
 </head>
 
 <a
@@ -35,12 +35,20 @@
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="../pages/about.html">About</a></li>
                     <li><a href="../pages/services.html">Services</a></li>
-                    <li><a href="../pages/insights.html">Insights &amp; Resources</a></li>
-                    <li><a href="../pages/whoWeServe.html">Who We Serve</a></li>
-                    <a href="../pages/contact.html" class="contact-btn">
+                    <li class="nav-dropdown">
+                        <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-dropdown">
+                            Explore <span class="dropdown-indicator" aria-hidden="true"></span>
+                        </button>
+                        <ul class="dropdown-menu" id="site-dropdown">
+                            <li><a href="../pages/insights.html">Insights &amp; Resources</a></li>
+                            <li><a href="../pages/whoWeServe.html">Who We Serve</a></li>
+                            <li><a href="../pages/clientDiagnostic.html">Client Diagnostic</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../pages/contact.html" class="contact-btn">
   Speak To Us
     <span>↗</span>
-</a>
+</a></li>
                 </ul>
             </nav>
         </div>
@@ -348,7 +356,7 @@
 </footer>
 
 
-    <script src="/global.js"></script>
+    <script src="../../global.js"></script>
 
 </body>
 </html>

@@ -59,15 +59,89 @@ header .container{
     font-weight:bold;
 }
 
-nav ul{
+header nav ul{
     list-style:none;
     display:flex;
-    gap:40px;
-    
+    align-items:center;
+    gap:14px;
 }
-nav ul li a{
-    position: relative;
-    top: 15px;}
+header nav ul li a{
+    position:static;
+}
+
+header nav .contact-btn{
+    padding:10px 12px;
+    font-size:.9rem;
+}
+
+header nav .nav-dropdown{
+    position:relative;
+}
+
+header nav .dropdown-toggle{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 0;
+    border:0;
+    background:transparent;
+    color:#442F2A;
+    font:inherit;
+    cursor:pointer;
+    transition:.3s;
+}
+
+header nav .dropdown-toggle:hover{
+    color:#C56F80;
+}
+
+.dropdown-indicator{
+    width:7px;
+    height:7px;
+    margin-top:-4px;
+    border-right:1.5px solid currentColor;
+    border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg);
+    transition:transform .2s ease, margin .2s ease;
+}
+
+.nav-dropdown.dropdown-open .dropdown-indicator{
+    margin-top:4px;
+    transform:rotate(225deg);
+}
+
+header nav .dropdown-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:-14px;
+    min-width:220px;
+    padding:8px 0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    background:#FFF7EC;
+    box-shadow:0 10px 20px rgba(68,47,42,.12);
+}
+
+header nav .nav-dropdown.dropdown-open > .dropdown-menu{
+    display:flex;
+}
+
+header nav .dropdown-menu li{
+    width:100%;
+}
+
+header nav .dropdown-menu a{
+    display:block;
+    padding:10px 16px;
+    white-space:nowrap;
+}
+
+header nav .dropdown-menu a:hover,
+header nav .dropdown-menu a:focus-visible{
+    background:rgba(197,111,128,.1);
+}
 
 nav a{
     color:#442F2A;
@@ -88,7 +162,7 @@ nav a:hover{
     display:none;
 }
 
-@media (max-width: 850px){
+@media (max-width: 1200px){
     header{
         padding:10px 0;
     }
@@ -145,6 +219,7 @@ nav a:hover{
     header nav ul{
         display:flex;
         flex-direction:column;
+        align-items:stretch;
         gap:0;
     }
 
@@ -154,16 +229,34 @@ nav a:hover{
         padding:10px 0;
     }
 
-    header nav ul > .contact-btn{
+    header nav .dropdown-toggle{
+        width:100%;
+        justify-content:space-between;
+        text-align:left;
+    }
+
+    header nav .dropdown-menu{
+        position:static;
+        min-width:0;
+        padding:0 0 0 14px;
+        background:transparent;
+        box-shadow:none;
+    }
+
+    header nav .dropdown-menu a{
+        padding:10px 0;
+    }
+
+    header nav ul > li > .contact-btn{
         display:flex;
         justify-content:center;
         margin-top:10px;
     }
 }
 
-@media (min-width: 851px) and (max-width: 1100px){
-    nav ul{
-        gap:18px;
+@media (min-width: 1201px) and (max-width: 1400px){
+    header nav ul{
+        gap:12px;
     }
 }
 
