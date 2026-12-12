@@ -63,7 +63,7 @@ header nav ul{
     list-style:none;
     display:flex;
     align-items:center;
-    gap:14px;
+    gap:24px;
 }
 header nav ul li a{
     position:static;
@@ -256,7 +256,7 @@ nav a:hover{
 
 @media (min-width: 1201px) and (max-width: 1400px){
     header nav ul{
-        gap:12px;
+        gap:25px;
     }
 }
 
